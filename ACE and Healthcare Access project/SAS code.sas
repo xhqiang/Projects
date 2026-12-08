@@ -357,7 +357,7 @@ quit;
 
 ods output ParameterEstimates=data0;
 proc genmod data=sheet4g&n. DESC;
-class ACEdiscrim_1718(param=ref ref="2"); 
+class ACEdiscrim_1718(param=ref ref="2") race4_1718 PrntNativity_1718 AdultEduc_1718 famstruct5_1718 InsType_1718; 
 model CareCoor_1718 = ACEdiscrim_1718 race4_1718 PrntNativity_1718 AdultEduc_1718 famstruct5_1718 
 InsType_1718 Diff2more_1718 CSHCN_1718 FamResilience_1718/link=log dist=binomial;
 run;
@@ -374,7 +374,7 @@ run;
 		ods output ParameterEstimates=data1;
 
 		proc genmod data=sheet4g&n. DESC;
-			class &curname1.(param=ref ref="2");
+			class &curname1.(param=ref ref="2") race4_1718 PrntNativity_1718 AdultEduc_1718 famstruct5_1718 InsType_1718;
 			model &y. = &curname1. race4_1718 PrntNativity_1718 AdultEduc_1718 famstruct5_1718 InsType_1718 Diff2more_1718 CSHCN_1718 FamResilience_1718/dist=binomial link=log;
 		run;
 

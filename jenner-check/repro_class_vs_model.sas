@@ -1,0 +1,23 @@
+/* simulated rows, variable names taken from the logbinomial macro */
+data sheet4g1;
+  call streaminit(7);
+  do i = 1 to 100;
+    race4_1718 = 1 + mod(i, 4);
+    p = choosen(race4_1718, 0.10, 0.45, 0.15, 0.40);
+    CareCoor_1718 = (rand('uniform') < p);
+    ACEdiscrim_1718 = 1 + (rand('uniform') < 0.3);
+    output;
+  end;
+run;
+title 'as written: race4_1718 not in CLASS';
+proc genmod data=sheet4g1 desc;
+  class ACEdiscrim_1718(param=ref ref="2");
+  model CareCoor_1718 = ACEdiscrim_1718 race4_1718 / dist=binomial link=log;
+  ods select ParameterEstimates;
+run;
+title 'race4_1718 in CLASS';
+proc genmod data=sheet4g1 desc;
+  class ACEdiscrim_1718(param=ref ref="2") race4_1718;
+  model CareCoor_1718 = ACEdiscrim_1718 race4_1718 / dist=binomial link=log;
+  ods select ParameterEstimates;
+run;
